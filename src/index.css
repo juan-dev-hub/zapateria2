@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* ============================================
+   SOLEA Premium — Frutiger Aero + Apple Style
+   Palette: Azul Zafiro + Turquesa + Blancos
+   ============================================ */
+
+@theme {
+  --color-sapphire: #0A2540;
+  --color-sapphire-light: #0F3460;
+  --color-sapphire-dark: #061A2E;
+  --color-turquoise: #16C2D5;
+  --color-turquoise-light: #4DE8F7;
+  --color-turquoise-muted: #0E8A9A;
+  --color-ice: #E8F4F8;
+  --color-glass: rgba(255, 255, 255, 0.08);
+  --color-glass-light: rgba(255, 255, 255, 0.15);
+  --color-glass-white: rgba(255, 255, 255, 0.92);
+  --color-gold: #C9A96E;
+  --color-gold-light: #E2CC9C;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* ---- Base Reset & Styles ---- */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0A2540;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ---- Frutiger Aero Glass Effects ---- */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(10, 37, 64, 0.3), 0 0 0 1px rgba(22, 194, 213, 0.1);
+}
+
+/* ---- Frutiger Aero Glossy Button ---- */
+.btn-primary {
+  background: linear-gradient(135deg, #16C2D5 0%, #0E8A9A 100%);
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(22, 194, 213, 0.3);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 100%);
+  border-radius: 9999px 9999px 0 0;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(22, 194, 213, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---- Frutiger Aero Glow Effects ---- */
+.glow-turquoise {
+  box-shadow: 0 0 30px rgba(22, 194, 213, 0.15), 0 0 60px rgba(22, 194, 213, 0.05);
+}
+
+.glow-text {
+  text-shadow: 0 0 40px rgba(22, 194, 213, 0.3);
+}
+
+/* ---- Gradient Overlays ---- */
+.gradient-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 37, 64, 0.3) 0%,
+    rgba(10, 37, 64, 0.6) 50%,
+    rgba(10, 37, 64, 0.95) 100%
+  );
+}
+
+.gradient-overlay-hero {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 37, 64, 0.7) 0%,
+    rgba(10, 37, 64, 0.4) 40%,
+    rgba(10, 37, 64, 0.2) 100%
+  );
+}
+
+/* ---- Section Divider ---- */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(22, 194, 213, 0.3), transparent);
+}
+
+/* ---- Scrollbar Styling ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A2540;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 194, 213, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 194, 213, 0.5);
+}
+
+/* ---- Selection ---- */
+::selection {
+  background: rgba(22, 194, 213, 0.3);
+  color: white;
+}
+
+/* ---- Seasonal Particle Container ---- */
+.seasonal-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* ---- Frutiger Aero Bubble Background ---- */
+.aero-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(22, 194, 213, 0.15), transparent);
+  filter: blur(1px);
+}
+
+/* ---- Image Placeholder Gradient ---- */
+.img-placeholder {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(22,194,213,0.08) 50%, rgba(255,255,255,0.05) 100%);
+}
